@@ -65,15 +65,11 @@ function kindsOf(group) {
 
 <style scoped>
 .home-section {
-  padding: 54px 0 8px;
+  padding: 92px 0;
 }
 
 .graphs-sec {
-  margin-top: 40px;
-  padding: 46px 0 40px;
-  background:
-    radial-gradient(700px 300px at 92% 0%, rgba(95, 85, 239, 0.07), transparent 70%),
-    var(--bg-2);
+  background: var(--bg-2);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -82,27 +78,28 @@ function kindsOf(group) {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 22px;
+  gap: 36px;
+  margin-bottom: 36px;
 }
 
 .eyebrow {
   display: inline-block;
   color: var(--accent);
-  font-size: 12.5px;
-  font-weight: 680;
-  letter-spacing: 0.02em;
-  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
 }
 
 .section-head h2 {
-  margin-bottom: 8px;
+  margin-bottom: 14px;
+  text-wrap: balance;
 }
 
 .section-head p {
-  color: #465a70;
-  font-size: 14.5px;
-  line-height: 1.7;
+  color: var(--muted-2);
+  font-size: 15px;
+  line-height: 1.85;
   max-width: 720px;
 }
 
@@ -303,8 +300,7 @@ function kindsOf(group) {
     grid-template-columns: repeat(2, 1fr);
   }
   .graphs-sec {
-    padding: 34px 0 30px;
-    margin-top: 30px;
+    padding: 64px 0;
   }
 }
 

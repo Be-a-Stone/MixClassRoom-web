@@ -244,7 +244,7 @@ function onFilterUpdate(key, value) {
 
 <style scoped>
 .gallery-page {
-  padding-bottom: 38px;
+  padding-bottom: 80px;
 }
 
 .g-head {
@@ -286,9 +286,9 @@ function onFilterUpdate(key, value) {
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
   align-items: stretch;
-  margin-top: 20px;
+  margin-top: 28px;
 }
 
 .grid > :deep(.cell.wide) {

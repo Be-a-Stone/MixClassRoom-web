@@ -1,304 +1,47 @@
 <script setup>
 import { computed } from 'vue'
 import { GALLERY, galleryImageUrl } from '../../services/contentApi.js'
-
-const props = defineProps({
-  heroCode: { type: String, default: 'S01' },
-})
-
+const props = defineProps({ heroCode: { type: String, default: 'S01' } })
 const hero = computed(() => GALLERY.find((g) => g.code === props.heroCode))
 const heroSrc = computed(() => (hero.value ? galleryImageUrl(hero.value) : ''))
 </script>
 
 <template>
   <section class="hero" aria-labelledby="home-hero-title">
-    <div class="hero-inner shell">
+    <div class="hero-orbit" aria-hidden="true"></div>
+    <div class="shell hero-inner">
       <div class="hero-copy">
-        <span class="hero-tag">AI 辅助教学平台</span>
-        <h1 id="home-hero-title">
-          弥帧上课 <span class="dot">·</span> <span class="accent">MixClassRoom</span>
-        </h1>
-        <p class="hero-sub">
-          通用的 AI 辅助教学平台，10 图谱辅助快速建立课程，教师备课、上课、学生自学一体化平台
-        </p>
-        <p class="hero-desc">
-          以《微电影编导》的双人对话为例，在同一个任务里对照教师备课、学生跟课、实践、反馈和自主学习。
-          从王老师带来的原片，到李晨贡献的错例——人物明明没有动，为什么切一镜就换边了？
-        </p>
-        <div class="hero-actions">
-          <router-link to="/demo" class="btn-hero primary">从建课走到知识共建 →</router-link>
-          <router-link to="/classroom" class="btn-hero">体验手机控屏 ↗</router-link>
-        </div>
-        <div class="hero-links">
-          <router-link to="/gallery">查看 78 张界面</router-link>
-          <span class="sep" aria-hidden="true">·</span>
-          <router-link to="/graphs">十类图谱</router-link>
-          <span class="sep" aria-hidden="true">·</span>
-          <router-link to="/features">功能总览</router-link>
-        </div>
+        <span class="hero-tag"><i aria-hidden="true"></i>开源的 AI 辅助教学平台<span>OPEN SOURCE</span></span>
+        <h1 id="home-hero-title">让教与学，<br />在每一帧中<span>发生连接。</span></h1>
+        <p class="hero-sub">弥帧上课 · MixClassRoom</p>
+        <p class="hero-desc">10 类图谱辅助快速建立课程，连接教师备课、课堂教学与学生自学。<br class="desktop-break" />从一段教学片段出发，让知识被理解、被实践，也被继续创造。</p>
+        <div class="hero-actions"><router-link to="/demo" class="btn primary">开始体验教学全流程<span aria-hidden="true">→</span></router-link><router-link to="/classroom" class="btn">探索课堂控屏<span aria-hidden="true">↗</span></router-link></div>
+        <div class="hero-trust"><span><i aria-hidden="true">✓</i>无需注册</span><span><i aria-hidden="true">✓</i>浏览器直接体验</span><span><i aria-hidden="true">✓</i>虚构数据，放心探索</span></div>
       </div>
-
       <figure class="hero-visual">
-        <router-link to="/classroom" class="hero-still" aria-label="查看课堂控屏演示">
-          <img
-            v-if="heroSrc"
-            :src="heroSrc"
-            :alt="hero?.title || '教师手机、大屏与学生手机公开内容对照'"
-            width="1920"
-            height="1080"
-          />
-          <span class="still-cta">试试手机控屏 ↗</span>
-        </router-link>
-        <figcaption>
-          <span class="cap-mark" aria-hidden="true"></span>
-          教师先点亮第 7 条，再点亮第 2 条。学生只看到已公开内容。
-          <small v-if="hero">图号 {{ hero.code }} · {{ hero.device }}</small>
-        </figcaption>
+        <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <router-link to="/classroom" class="hero-still" aria-label="查看课堂控屏演示"><img v-if="heroSrc" :src="heroSrc" :alt="hero?.title || '教师手机、大屏与学生手机公开内容对照'" width="1920" height="1080" /></router-link>
+        <figcaption><span><i aria-hidden="true"></i>同一堂课，三块屏幕，各得其所</span><router-link to="/gallery">查看 78 张产品界面<span aria-hidden="true">→</span></router-link></figcaption>
       </figure>
+      <div class="hero-foot"><span>备 课</span><i></i><span>上 课</span><i></i><span>自 学</span><i></i><span>共 建</span></div>
     </div>
-    <div class="hero-glow" aria-hidden="true"></div>
   </section>
 </template>
 
 <style scoped>
-.hero {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, #152c3e 0%, #182243 100%);
-  color: #fff;
-  padding: 46px 0 54px;
-}
-
-.hero-glow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(620px 320px at 88% 8%, rgba(95, 85, 239, 0.26), transparent 70%),
-    radial-gradient(520px 300px at 6% 100%, rgba(178, 239, 212, 0.12), transparent 70%);
-}
-
-.hero-inner {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1.02fr 1.06fr;
-  gap: 42px;
-  align-items: center;
-}
-
-.hero-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(178, 239, 212, 0.42);
-  background: rgba(178, 239, 212, 0.12);
-  color: #b2efd4;
-  font-size: 12.5px;
-  font-weight: 620;
-  letter-spacing: 0.03em;
-}
-
-.hero-tag::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #b2efd4;
-}
-
-.hero h1 {
-  margin: 16px 0 14px;
-  font-size: clamp(30px, 3.6vw, 48px);
-  line-height: 1.22;
-  letter-spacing: -0.035em;
-}
-
-.hero h1 .dot {
-  color: #7f93ad;
-  font-weight: 500;
-}
-
-.hero h1 .accent {
-  color: #aaead7;
-}
-
-.hero-sub {
-  color: #dbe7f2;
-  font-size: 17px;
-  font-weight: 560;
-  line-height: 1.6;
-  max-width: 560px;
-}
-
-.hero-desc {
-  margin-top: 12px;
-  color: #a9bdd0;
-  font-size: 14.5px;
-  line-height: 1.75;
-  max-width: 560px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 24px;
-}
-
-.btn-hero {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 10px 20px;
-  border-radius: 11px;
-  background: #2a4256;
-  color: #fff;
-  font-size: 14.5px;
-  font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
-}
-
-.btn-hero:hover {
-  background: #33506a;
-  transform: translateY(-1px);
-}
-
-.btn-hero.primary {
-  background: #b2efd4;
-  color: #0f493e;
-  border-color: transparent;
-  box-shadow: 0 8px 24px rgba(15, 73, 62, 0.28);
-}
-
-.btn-hero.primary:hover {
-  background: #9fe8ca;
-  color: #0f493e;
-}
-
-.hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 18px;
-  font-size: 13.5px;
-}
-
-.hero-links a {
-  color: #c7d7e6;
-  border-bottom: 1px dashed rgba(199, 215, 230, 0.42);
-  padding-bottom: 1px;
-}
-
-.hero-links a:hover {
-  color: #fff;
-  border-bottom-color: #b2efd4;
-}
-
-.hero-links .sep {
-  color: #5b7389;
-}
-
-.hero-visual {
-  margin: 0;
-}
-
-.hero-still {
-  position: relative;
-  display: block;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: #0f2234;
-  box-shadow: 0 24px 60px rgba(4, 12, 22, 0.45);
-  aspect-ratio: 16 / 9;
-}
-
-.hero-still img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s ease;
-}
-
-.hero-still:hover img {
-  transform: scale(1.015);
-}
-
-.still-cta {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  padding: 7px 13px;
-  border-radius: 9px;
-  background: rgba(15, 38, 61, 0.92);
-  color: #e4f6ef;
-  font-size: 13px;
-  font-weight: 600;
-  backdrop-filter: blur(4px);
-}
-
-.hero-visual figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 8px;
-  margin-top: 12px;
-  color: #c3d4e4;
-  font-size: 13.5px;
-  line-height: 1.6;
-}
-
-.hero-visual figcaption small {
-  color: #8ba4ba;
-  font-size: 12px;
-  margin-left: auto;
-}
-
-.cap-mark {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #b2efd4;
-  flex-shrink: 0;
-  transform: translateY(-1px);
-}
-
-@media (max-width: 1000px) {
-  .hero-inner {
-    grid-template-columns: 1fr;
-    gap: 26px;
-  }
-  .hero {
-    padding: 34px 0 38px;
-  }
-  .hero-sub,
-  .hero-desc {
-    max-width: 640px;
-  }
-}
-
-@media (max-width: 560px) {
-  .hero h1 {
-    font-size: 29px;
-  }
-  .hero-actions .btn-hero {
-    flex: 1 1 100%;
-  }
-  .hero-sub {
-    font-size: 15.5px;
-  }
-  .hero-desc {
-    font-size: 14px;
-  }
-  .still-cta {
-    font-size: 12px;
-    padding: 6px 10px;
-  }
-}
+.hero { position: relative; overflow: hidden; padding: 78px 0 0; background: #fff; }
+.hero-orbit { position: absolute; width: 1000px; height: 600px; top: -320px; left: 50%; transform: translateX(-50%); background: radial-gradient(ellipse, rgba(111,90,230,.09), transparent 68%); pointer-events: none; }
+.hero-inner { position: relative; }
+.hero-copy { max-width: 830px; margin: auto; text-align: center; }
+.hero-tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; border: 1px solid #e1dcf8; border-radius: 999px; color: var(--accent-deep); background: #faf9ff; font-size: 12px; font-weight: 600; }.hero-tag i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }.hero-tag > span { padding: 2px 7px; border-radius: 999px; background: #eeebff; font-size: 9px; letter-spacing: .07em; }
+.hero h1 { margin: 28px 0 16px; font-size: clamp(48px,5.6vw,76px); font-weight: 720; line-height: 1.2; letter-spacing: -.055em; }.hero h1 > span { color: var(--accent); }
+.hero-sub { color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: .015em; }.hero-desc { margin-top: 18px; color: var(--muted-2); font-size: 16px; line-height: 1.9; }
+.hero-actions { display: flex; justify-content: center; gap: 12px; margin-top: 30px; }.hero-actions .btn { min-height: 50px; padding: 13px 26px; font-size: 15px; }.hero-actions .btn span { margin-left: 9px; font-size: 17px; }
+.hero-trust { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 22px; margin-top: 22px; color: var(--muted); font-size: 11.5px; }.hero-trust span { display: flex; align-items: center; gap: 5px; }.hero-trust i { color: #46836d; font-size: 11px; font-style: normal; }
+.hero-visual { position: relative; max-width: 1120px; margin: 58px auto 0; border: 1px solid #dedbea; border-radius: 18px; background: #fff; box-shadow: 0 28px 90px rgba(55,43,131,.13), 0 4px 15px rgba(55,43,131,.04); }
+.window-dots { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border-bottom: 1px solid #e9e7f1; }.window-dots i { width: 6px; height: 6px; border-radius: 50%; background: #d5d0e4; }.window-dots i:first-child { background: #b2a8d7; }
+.hero-still { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #152c3e; }.hero-still img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }.hero-still:hover img { transform: scale(1.012); }
+.hero-visual figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; font-size: 12px; color: var(--muted-2); }.hero-visual figcaption > span { display: flex; align-items: center; gap: 7px; }.hero-visual figcaption i { width: 6px; height: 6px; background: #66b394; border-radius: 50%; }.hero-visual figcaption a { color: var(--accent); font-weight: 600; }.hero-visual figcaption a span { margin-left: 7px; }
+.hero-foot { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 44px 0 0; padding-bottom: 42px; color: #9591a9; font-size: 10px; font-weight: 650; letter-spacing: .22em; }.hero-foot i { width: 40px; height: 1px; background: #dedbe9; }
+@media (max-width: 700px) { .hero { padding-top: 48px; }.hero h1 { font-size: clamp(34px,9.4vw,52px); letter-spacing: -.05em; }.hero-desc { font-size: 14px; }.desktop-break { display: none; }.hero-actions { flex-direction: column; max-width: 360px; margin-inline: auto; }.hero-actions .btn { width: 100%; }.hero-trust { gap: 8px 15px; font-size: 10px; }.hero-visual { margin-top: 38px; border-radius: 12px; }.window-dots { height: 23px; padding-left: 10px; }.window-dots i { width: 4px; height: 4px; }.hero-visual figcaption { padding: 11px 12px; font-size: 10px; flex-wrap: wrap; }.hero-visual figcaption a { white-space: nowrap; }.hero-foot { margin-top: 28px; padding-bottom: 30px; gap: 14px; font-size: 9px; }.hero-foot i { width: 20px; } }
 </style>

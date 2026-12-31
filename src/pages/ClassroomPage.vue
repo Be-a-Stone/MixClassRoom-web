@@ -247,17 +247,17 @@ const fresh = initialState()
 
 <style scoped>
 .classroom-page {
-  padding-bottom: 56px;
+  padding-bottom: 92px;
 }
 
 /* 页头 */
 .classroom-page .page-head {
-  padding-top: 34px;
-  padding-bottom: 18px;
+  padding-top: 64px;
+  padding-bottom: 40px;
 }
 
 .classroom-page .page-head h1 {
-  margin: 6px 0 8px;
+  margin: 14px 0 16px;
 }
 
 .page-head .lead {
@@ -288,13 +288,17 @@ const fresh = initialState()
 /* 主舞台 */
 .stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 372px;
-  gap: 30px;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 32px;
   align-items: start;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--bg-2);
 }
 
 .stage-section {
-  padding-top: 6px;
+  padding-top: 0;
 }
 
 .row-head {
@@ -544,8 +548,8 @@ const fresh = initialState()
 
 /* 参考缩略图 */
 .refs-section {
-  margin-top: 40px;
-  padding-top: 30px;
+  margin-top: 72px;
+  padding-top: 48px;
   border-top: 1px solid var(--line);
 }
 
@@ -701,6 +705,7 @@ const fresh = initialState()
   .stage {
     grid-template-columns: 1fr;
     gap: 26px;
+    padding: 20px;
   }
 
   .stage-phone {
@@ -732,6 +737,15 @@ const fresh = initialState()
 }
 
 @media (max-width: 640px) {
+  .stage {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .stage-phone :deep(.crPhoneWrap) {
+    max-width: 100%;
+  }
+
   .guide-row {
     grid-template-columns: 1fr;
   }
@@ -751,6 +765,24 @@ const fresh = initialState()
 }
 
 @media (max-width: 420px) {
+  .classroom-page .page-head {
+    padding-top: 44px;
+    padding-bottom: 28px;
+  }
+
+  .head-actions .btn {
+    flex: 1 1 auto;
+    padding-inline: 12px;
+  }
+
+  .row-head {
+    gap: 8px;
+  }
+
+  .row-meta {
+    gap: 5px;
+  }
+
   .ref-grid {
     grid-template-columns: 1fr;
   }

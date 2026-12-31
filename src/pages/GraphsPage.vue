@@ -169,7 +169,7 @@ onMounted(async () => {
 
 <style scoped>
 .graphs-page {
-  padding-bottom: 56px;
+  padding-bottom: 92px;
 }
 
 /* 页头 */
@@ -182,6 +182,10 @@ onMounted(async () => {
 
 .head-main {
   min-width: 0;
+}
+
+.head-main h1 {
+  font-size: clamp(38px,4vw,54px);
 }
 
 .page-head .eyebrow {
@@ -299,23 +303,23 @@ onMounted(async () => {
 
 /* 区块 */
 .section {
-  padding-top: 36px;
-  scroll-margin-top: calc(var(--nav-h) + 14px);
+  padding-top: 72px;
+  scroll-margin-top: calc(var(--nav-h) + 20px);
 }
 
 .sec-head {
-  margin-bottom: 18px;
+  margin-bottom: 28px;
 }
 
 .sec-kicker {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 6px !important;
-  color: #5d6f86;
-  font-size: 12.5px;
-  font-weight: 650;
-  letter-spacing: 0.04em;
+  margin: 0 0 10px !important;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
 }
 
 .sec-kicker span {
@@ -323,8 +327,8 @@ onMounted(async () => {
   place-items: center;
   padding: 2px 7px;
   border-radius: 6px;
-  background: var(--ink);
-  color: #fff;
+  background: var(--tint);
+  color: var(--accent);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11px;
   font-weight: 700;
@@ -352,17 +356,17 @@ onMounted(async () => {
 .tail-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 22px 26px;
-  border-radius: 20px;
-  background: linear-gradient(120deg, #182642, #22395a 62%, #2b335f);
-  color: #d9e3ef;
+  gap: 12px;
+  padding: 36px;
+  border-radius: 22px;
+  background: var(--tint);
+  color: var(--ink);
 }
 
 .tail-main {
   margin: 0 !important;
-  color: #fff;
-  font-size: 16px;
+  color: var(--ink);
+  font-size: 20px;
 }
 
 .tail-main strong {
@@ -372,9 +376,9 @@ onMounted(async () => {
 .tail-card p {
   margin: 0;
   max-width: 980px;
-  font-size: 13.5px;
-  line-height: 1.8;
-  color: #b8c7d9;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--muted-2);
 }
 
 .tail-links {
@@ -385,12 +389,12 @@ onMounted(async () => {
 }
 
 .tail-links .btn.ghost {
-  color: #d5e0ec;
+  color: var(--accent-deep);
 }
 
 .tail-links .btn.ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: rgba(255,255,255,.75);
+  color: var(--accent-deep);
 }
 
 @media (max-width: 1000px) {
@@ -423,13 +427,16 @@ onMounted(async () => {
 
 @media (max-width: 640px) {
   .section {
-    padding-top: 28px;
+    padding-top: 48px;
   }
   .tail-card {
     padding: 18px 16px;
   }
   .head-actions .btn {
     flex: 1 1 auto;
+  }
+  .head-main h1 {
+    font-size: 34px;
   }
 }
 </style>

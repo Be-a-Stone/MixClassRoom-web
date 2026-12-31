@@ -53,34 +53,35 @@ const chapters = CHAPTERS.map((c, i) => ({
 
 <style scoped>
 .home-section {
-  padding: 54px 0 8px;
+  padding: 92px 0;
 }
 
 .section-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 24px;
+  gap: 36px;
+  margin-bottom: 36px;
 }
 
 .eyebrow {
   display: inline-block;
   color: var(--accent);
-  font-size: 12.5px;
-  font-weight: 680;
-  letter-spacing: 0.02em;
-  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
 }
 
 .section-head h2 {
-  margin-bottom: 8px;
+  margin-bottom: 14px;
+  text-wrap: balance;
 }
 
 .section-head p {
-  color: #465a70;
-  font-size: 14.5px;
-  line-height: 1.7;
+  color: var(--muted-2);
+  font-size: 15px;
+  line-height: 1.85;
   max-width: 720px;
 }
 
@@ -105,13 +106,13 @@ const chapters = CHAPTERS.map((c, i) => ({
 .tl-link {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 14px;
   height: 100%;
-  padding: 14px 14px 13px 12px;
-  border-radius: 15px;
+  padding: 22px;
+  border-radius: 16px;
   background: var(--paper);
   border: 1px solid var(--line);
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
   position: relative;
 }
 
@@ -128,8 +129,8 @@ const chapters = CHAPTERS.map((c, i) => ({
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: var(--ink);
-  color: #b2efd4;
+  background: var(--tint);
+  color: var(--accent);
   font-size: 13px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -218,12 +219,13 @@ const chapters = CHAPTERS.map((c, i) => ({
 
 @media (max-width: 700px) {
   .home-section {
-    padding-top: 38px;
+    padding: 64px 0;
   }
   .section-head {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 18px;
+    margin-bottom: 28px;
   }
   .tl-body {
     padding-right: 0;

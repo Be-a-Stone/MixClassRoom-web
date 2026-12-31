@@ -217,11 +217,12 @@ const nextLinks = [
 
 <style scoped>
 .features-page {
-  padding-bottom: 64px;
+  padding-bottom: 92px;
 }
 
 .page-head {
-  padding-bottom: 26px;
+  max-width: 980px;
+  padding-bottom: 48px;
 }
 
 .record-note {
@@ -241,35 +242,36 @@ const nextLinks = [
 }
 
 .section {
-  margin-top: 34px;
+  margin-top: 64px;
 }
 
 .section-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 18px;
+  gap: 24px;
+  margin-bottom: 28px;
 }
 
 .section-head h2 {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
+  font-size: clamp(26px,2.6vw,34px);
 }
 
 .section-head .eyebrow {
   display: inline-block;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
   color: var(--accent);
-  font-size: 12.5px;
-  font-weight: 650;
-  letter-spacing: 0.02em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
 }
 
 .section-sub {
   max-width: 760px;
   color: var(--muted-2);
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.8;
 }
 
 .feature-grid {
@@ -280,7 +282,7 @@ const nextLinks = [
 
 /* 评审表 */
 .review-section {
-  padding-top: 34px;
+  padding-top: 64px;
   border-top: 1px solid var(--line);
 }
 
@@ -362,7 +364,7 @@ const nextLinks = [
 
 /* 产品约束 */
 .constraints-section {
-  padding-top: 34px;
+  padding-top: 64px;
   border-top: 1px solid var(--line);
 }
 
@@ -412,7 +414,7 @@ const nextLinks = [
 
 /* 继续浏览 */
 .next-section {
-  padding-top: 34px;
+  padding-top: 64px;
   border-top: 1px solid var(--line);
 }
 
@@ -480,15 +482,11 @@ const nextLinks = [
 
 @media (max-width: 560px) {
   .features-page {
-    padding-bottom: 44px;
-  }
-
-  .page-head {
-    padding-top: 26px;
+    padding-bottom: 64px;
   }
 
   .section {
-    margin-top: 26px;
+    margin-top: 48px;
   }
 
   .next-grid {

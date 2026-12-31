@@ -70,30 +70,31 @@ const demos = [
 
 <style scoped>
 .home-section {
-  padding: 54px 0 10px;
+  padding: 0 0 92px;
 }
 
 .section-head {
-  margin-bottom: 24px;
+  margin-bottom: 36px;
 }
 
 .eyebrow {
   display: inline-block;
   color: var(--accent);
-  font-size: 12.5px;
-  font-weight: 680;
-  letter-spacing: 0.02em;
-  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
 }
 
 .section-head h2 {
-  margin-bottom: 8px;
+  margin-bottom: 14px;
+  text-wrap: balance;
 }
 
 .section-head p {
-  color: #465a70;
-  font-size: 14.5px;
-  line-height: 1.7;
+  color: var(--muted-2);
+  font-size: 15px;
+  line-height: 1.85;
   max-width: 760px;
 }
 
@@ -202,7 +203,7 @@ const demos = [
 
 @media (max-width: 640px) {
   .home-section {
-    padding-top: 38px;
+    padding-bottom: 64px;
   }
   .demo-grid {
     grid-template-columns: 1fr;

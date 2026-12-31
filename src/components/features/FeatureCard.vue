@@ -65,11 +65,9 @@ defineProps({
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 232px;
-  padding: 16px 18px 38px;
-  background:
-    radial-gradient(120% 90% at 12% 0%, #ffffff 0%, transparent 55%),
-    linear-gradient(160deg, #eef1fa 0%, #e7ebf7 58%, #edf3f0 100%);
+  height: 264px;
+  padding: 24px 24px 42px;
+  background: #f5f4fb;
   border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
@@ -124,8 +122,8 @@ defineProps({
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 8px;
-  padding: 18px 20px 20px;
+  gap: 12px;
+  padding: 24px 26px 26px;
 }
 
 .feature-title {

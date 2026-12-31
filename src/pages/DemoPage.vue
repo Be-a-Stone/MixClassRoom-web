@@ -165,15 +165,11 @@ onMounted(async () => {
   <div class="demo-page">
     <header class="dp-head">
       <div class="dp-shell head-row">
-        <div class="brand">
-          <i aria-hidden="true">//</i>
-          <span>弥帧上课<span class="dash"> · </span>功能界面演示</span>
-          <small>微电影编导　/　转角书屋</small>
-        </div>
+        <div class="dp-intro"><span class="eyebrow">INTERACTIVE PRODUCT TOUR</span><h1>十章，走进一堂完整的课</h1><p>《微电影编导》 · 转角书屋 · 虚构教学样例</p></div>
         <div class="top-end">
-          <button type="button" class="ghost route-btn" @click="showOutline('outline')">总览</button>
-          <button type="button" class="ghost" @click="showOutline('rules')">贡献规则</button>
-          <button type="button" class="ghost" @click="resetAll">复位</button>
+          <button type="button" class="btn primary" @click="showOutline('outline')">路线总览</button>
+          <button type="button" class="btn" @click="showOutline('rules')">贡献规则</button>
+          <button type="button" class="btn ghost" @click="resetAll">复位</button>
         </div>
       </div>
     </header>
@@ -265,127 +261,74 @@ onMounted(async () => {
 <style scoped>
 /* 页面取自 base.css 的令牌；上游 --blue 对应 --accent */
 .demo-page {
-  --dp-ink: #14283b;
-  --dp-muted: #596c80;
-  background: var(--bg-2);
+  background: var(--bg);
   color: var(--ink);
   font-size: 15px;
   line-height: 1.65;
   min-height: 70vh;
-  padding-bottom: 42px;
+  padding-bottom: 80px;
 }
 
 .dp-shell {
-  width: min(1510px, 94%);
+  width: min(1280px, calc(100% - 64px));
   margin-inline: auto;
 }
 
 /* 顶部 header */
 .dp-head {
   background: #fff;
-  border-bottom: 1px solid var(--line);
+  padding: 56px 0 32px;
 }
 .head-row {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 10px;
-  min-height: 68px;
+  gap: 24px;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 21px;
-  font-weight: 720;
-  min-width: 0;
-}
-.brand i {
-  display: inline-grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 31px;
-  height: 31px;
-  color: #fff;
-  background: #6557ef;
-  letter-spacing: 0.09em;
-  border-radius: 9px;
-  font-weight: 850;
-  font-size: 18px;
-  font-style: normal;
-}
-.brand small {
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 400;
-  white-space: nowrap;
-}
-.dash {
-  font-weight: 400;
-}
+.dp-intro .eyebrow { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+.dp-intro h1 { margin: 12px 0 10px; font-size: clamp(32px,3.5vw,48px); }
+.dp-intro p { color: var(--muted-2); font-size: 15px; }
 .top-end {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 8px;
   flex-shrink: 0;
 }
-.ghost {
-  background: transparent;
-  color: #384d62;
-  padding: 8px 10px;
-  font-size: 14px;
-  font-weight: 560;
-  border: none;
-  border-radius: 10px;
-}
-.ghost:hover {
-  background: #e9eaf6;
-  color: #4838cc;
-}
-.ghost:focus-visible {
-  outline: 3px solid #9da4ff;
-  outline-offset: 2px;
-}
-.route-btn {
-  background: #efedff;
-  color: #4c40bc;
-  border-radius: 10px;
-}
-.route-btn:hover {
-  background: #e3e0ff;
-  color: #4336c8;
-}
+.top-end .btn { min-height: 40px; padding: 9px 16px; font-size: 13px; }
 
 /* 角色路线 */
 .lanes {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
-  padding: 22px 0 20px;
+  padding: 0 0 32px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
 }
 .lanes button {
   background: transparent;
-  color: #4a5c72;
-  padding: 8px 17px;
-  font-size: 15px;
-  font-weight: 570;
+  color: var(--muted-2);
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
   border: none;
-  border-radius: 10px;
+  border-radius: 999px;
 }
 .lanes button:hover {
-  background: #e9edf3;
+  background: var(--bg-2);
+  color: var(--accent);
 }
 .lanes button:focus-visible {
   outline: 3px solid #9da4ff;
-  outline-offset: -3px;
+  outline-offset: 2px;
 }
 .lanes .sel {
-  background: #202f42;
-  color: #fff;
+  background: var(--tint);
+  color: var(--accent-deep);
 }
 .lanes .sel:hover {
-  background: #202f42;
+  background: var(--tint);
 }
 .lanes small {
   margin-left: auto;
@@ -404,7 +347,7 @@ onMounted(async () => {
 /* 章节栏 */
 .rail {
   position: sticky;
-  top: 18px;
+  top: calc(var(--nav-h) + 24px);
 }
 .rail > .rail-note {
   display: block;
@@ -473,9 +416,9 @@ onMounted(async () => {
 .paper {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 21px;
-  box-shadow: 0 5px 28px #14243804;
-  padding: clamp(22px, 2.2vw, 36px);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: clamp(26px, 2.6vw, 40px);
 }
 .story .between {
   display: flex;
@@ -570,7 +513,8 @@ onMounted(async () => {
 }
 .story .actions > button {
   border: none;
-  border-radius: 10px;
+  border-radius: 999px;
+  min-height: 42px;
   padding: 10px 15px;
   background: #e9eef4;
   font-size: 14px;
@@ -648,8 +592,11 @@ onMounted(async () => {
 
 @media (max-width: 990px) {
   .dp-shell {
-    width: 95%;
+    width: calc(100% - 40px);
   }
+  .head-row { align-items: flex-start; flex-direction: column; }
+  .top-end { flex-wrap: wrap; }
+  .dp-head { padding-top: 40px; }
   .grid {
     grid-template-columns: minmax(0, 1fr) minmax(316px, 41%);
     gap: 15px;
@@ -670,18 +617,16 @@ onMounted(async () => {
     width: auto;
     flex-shrink: 0;
     white-space: nowrap;
-    padding: 7px 11px;
+    padding: 9px 11px;
     font-size: 14px;
     margin-top: 0;
-  }
-  .brand small {
-    display: none;
   }
   .paper {
     padding: 19px;
   }
   .lanes {
-    padding: 13px 0 10px;
+    padding: 0 0 24px;
+    margin-bottom: 24px;
   }
   .lanes button {
     font-size: 14px;
@@ -697,28 +642,11 @@ onMounted(async () => {
 
 @media (max-width: 735px) {
   .dp-shell {
-    width: 92%;
+    width: calc(100% - 40px);
   }
-  .head-row {
-    min-height: 58px;
-  }
-  .brand {
-    font-size: 15px;
-    gap: 5px;
-    white-space: nowrap;
-  }
-  .brand i {
-    width: 28px;
-    height: 28px;
-    font-size: 16px;
-  }
-  .top-end .ghost {
-    font-size: 12px;
-    padding: 6px;
-  }
-  .top-end .route-btn {
-    background: transparent;
-  }
+  .dp-intro h1 { font-size: 31px; }
+  .top-end { width: 100%; }
+  .top-end .btn { flex: 1; padding-inline: 10px; }
   .grid {
     display: flex;
     flex-direction: column;
@@ -809,17 +737,6 @@ onMounted(async () => {
 }
 
 @media (max-width: 415px) {
-  .head-row {
-    flex-wrap: wrap;
-    padding: 6px 0;
-  }
-  .brand i {
-    display: none;
-  }
-}
-@media (max-width: 360px) {
-  .brand {
-    font-size: 13px;
-  }
+  .top-end .btn { font-size: 12px; }
 }
 </style>

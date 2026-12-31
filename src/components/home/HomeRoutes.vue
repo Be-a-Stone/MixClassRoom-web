@@ -53,8 +53,8 @@ const routes = [
     <div class="shell">
       <header class="section-head">
         <div>
-          <span class="eyebrow">四条路线 · 选自 demo-v2 评审方案</span>
-          <h2 id="home-routes-title">先看四条路线</h2>
+          <span class="eyebrow">四条路线 · FOUR WAYS TO LEARN</span>
+          <h2 id="home-routes-title">每一种角色，都有自己的学习路径</h2>
           <p>同一部《微电影编导》里的王老师和李晨，可以先从任意一条路线进入。每条路线都写清楚入口与动作，以及最后能拿到什么。</p>
         </div>
         <router-link to="/demo" class="btn soft more-btn">按 10 章走完全流程 →</router-link>
@@ -86,34 +86,36 @@ const routes = [
 
 <style scoped>
 .home-section {
-  padding: 54px 0 8px;
+  padding: 92px 0;
 }
 
 .section-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 24px;
+  gap: 36px;
+  margin-bottom: 42px;
 }
 
 .eyebrow {
   display: inline-block;
   color: var(--accent);
-  font-size: 12.5px;
-  font-weight: 680;
-  letter-spacing: 0.02em;
-  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
 }
 
 .section-head h2 {
-  margin-bottom: 8px;
+  margin-bottom: 14px;
+  text-wrap: balance;
 }
 
 .section-head p {
-  color: #465a70;
-  font-size: 14.5px;
-  line-height: 1.7;
+  color: var(--muted-2);
+  font-size: 15px;
+  line-height: 1.85;
   max-width: 640px;
 }
 
@@ -124,31 +126,32 @@ const routes = [
 .route-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  gap: 20px;
 }
 
 .route-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 20px 20px 18px;
+  gap: 16px;
+  padding: 26px 24px 22px;
   position: relative;
   overflow: hidden;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .route-card::before {
   content: '';
   position: absolute;
   inset: 0 0 auto 0;
-  height: 4px;
+  height: 3px;
   background: var(--rc, var(--accent));
+  opacity: .65;
 }
 
 .route-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 34px rgba(20, 36, 56, 0.1);
-  border-color: #c9c6f5;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: #d2ccef;
 }
 
 .route-card.violet {
@@ -185,13 +188,13 @@ const routes = [
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
   background: var(--rbg);
   color: var(--rink);
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 650;
   flex-shrink: 0;
 }
 
@@ -264,12 +267,13 @@ const routes = [
 
 @media (max-width: 700px) {
   .home-section {
-    padding-top: 38px;
+    padding: 64px 0;
   }
   .section-head {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 18px;
+    margin-bottom: 28px;
   }
   .route-grid {
     grid-template-columns: 1fr;

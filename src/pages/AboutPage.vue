@@ -233,12 +233,12 @@ const boundaries = [
 .body {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding-bottom: 56px;
+  gap: 24px;
+  padding-bottom: 92px;
 }
 
 .block {
-  padding: 26px 28px 24px;
+  padding: 36px 40px;
 }
 
 .block-head {
@@ -252,11 +252,11 @@ const boundaries = [
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 10px;
-  background: var(--ink);
-  color: #b2efd4;
+  background: var(--tint);
+  color: var(--accent);
   font-size: 12.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;

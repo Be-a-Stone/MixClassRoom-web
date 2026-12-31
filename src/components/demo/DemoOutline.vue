@@ -125,7 +125,7 @@ function onBackdrop(e) {
 .dlg-close {
   font-size: 14px;
   border: none;
-  border-radius: 10px;
+  border-radius: 999px;
   padding: 9px 14px;
   background: #e9eef4;
   font-weight: 570;
@@ -167,9 +167,9 @@ function onBackdrop(e) {
   align-items: baseline;
   gap: 10px;
   border: none;
-  border-radius: 10px;
-  padding: 10px 15px;
-  background: #eceefe;
+  border-radius: 12px;
+  padding: 12px 15px;
+  background: var(--tint);
   color: #383294;
   font-size: 14px;
   font-weight: 570;

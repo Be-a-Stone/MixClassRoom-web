@@ -86,7 +86,11 @@ function onQuery(e) {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 25px 0 16px;
+  margin: 8px 0 20px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-2);
 }
 
 .chapter-tab {
@@ -116,8 +120,9 @@ function onQuery(e) {
 
 .chapter-tab.on,
 .chapter-tab.on:hover {
-  background: #293e55;
+  background: var(--accent);
   color: #fff;
+  box-shadow: 0 3px 8px rgba(87,71,215,.15);
 }
 
 .filters {

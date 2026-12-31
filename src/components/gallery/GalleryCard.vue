@@ -96,10 +96,10 @@ const isNew = computed(() => isNewCode(props.item.code))
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #e7edf5;
-  height: 300px;
+  background: #f2f3f8;
+  height: 260px;
   max-height: 420px;
-  padding: 13px;
+  padding: 18px;
   overflow: hidden;
 }
 
